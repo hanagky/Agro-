@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-escuro: #1a3320;
+            --verde-medio: #2d5a32;
+            --verde-claro: #4c7a3e;
+            --bege: #f5f0e8;
+            --laranja-terra: #c47a3c;
+            --amarelo-palha: #e6cfa0;
+            --branco: #ffffff;
+            --cinza-texto: #3b3b2f;
+            --sombra-suave: 0 8px 30px rgba(0, 0, 0, 0.06);
+            --borda-arredondada: 28px;
+            --transicao: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bege);
+            color: var(--cinza-texto);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--verde-escuro);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 51, 32, 0.95);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--amarelo-palha);
+            text-decoration: none;
+        }
+
+        .logo-icone {
+            width: 38px;
+            height: 38px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            font-weight: 500;
+        }
+
+        .nav-menu a {
+            color: #e2dccd;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1rem;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: white;
+            border-bottom-color: var(--laranja-terra);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a3320 0%, #2d5a32 50%, #1a3320 100%);
+            color: white;
+            padding: 80px 0 90px;
+            border-radius: 0 0 70px 70px;
+            margin-bottom: 50px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 450px;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 22px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        .hero-text .destaque {
+            color: var(--amarelo-palha);
+            position: relative;
+        }
+
+        .hero-text .destaque::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(196, 122, 60, 0.4);
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 34px;
+            color: #efe7d6;
+            line-height: 1.6;
+        }
+
+        .botoes-hero {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 34px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-icone {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-primario {
+            background: var(--laranja-terra);
+            color: white;
+            box-shadow: 0 8px 20px rgba(196, 122, 60, 0.4);
+        }
+
+        .btn-primario:hover {
+            background: #a85f2c;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(196, 122, 60, 0.5);
+        }
+
+        .btn-secundario {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secundario:hover {
+            background: white;
+            color: var(--verde-escuro);
+        }
+
+        .hero-imagem {
+            flex: 1 1 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-imagem svg {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Seções */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* Seção de cards */
+        .secao-titulo {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 70px 0 16px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #5c5f4a;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            font-size: 1.15rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .card-item {
+            background: var(--branco);
+            border-radius: var(--borda-arredondada);
+            padding: 40px 28px;
+            box-shadow: var(--sombra-suave);
+            transition: 0.3s;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .card-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--laranja-terra);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .icone-card {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #f0f5eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icone-card svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .card-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #1a3320;
+        }
+
+        .card-item p {
+            color: #5d5d4c;
+            line-height: 1.6;
+        }
+
+        /* Seção Produção */
+        .producao-secao {
+            background: white;
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin: 60px 0;
+        }
+
+        .producao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .producao-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .producao-icone {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            background: #f0f5eb;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .producao-icone svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        /* Seção Sustentabilidade */
+        .sustentabilidade-secao {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dfd1 100%);
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin: 60px 0;
+        }
+
+        .sustentabilidade-metricas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .metrica-item {
+            text-align: center;
+            flex: 1 1 180px;
+        }
+
+        .metrica-numero {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--verde-claro);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .metrica-label {
+            color: #5d5d4c;
+            font-weight: 500;
+        }
+
+        /* Equilíbrio bloco */
+        .equilibrio-bloco {
+            background: linear-gradient(135deg, #1a3320 0%, #2d5a32 100%);
+            border-radius: 60px;
+            padding: 60px 50px;
+            margin: 60px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            color: white;
+        }
+
+        .equilibrio-texto {
+            flex: 1 1 350px;
+        }
+
+        .equilibrio-texto h2 {
+            font-size: 2.3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .equilibrio-texto p {
+            color: #d4cfbe;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .lista-equilibrio {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .lista-equilibrio li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            color: #f0e7d8;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .check-icone {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .equilibrio-imagem {
+            flex: 1 1 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .equilibrio-imagem svg {
+            width: 180px;
+            height: 180px;
+        }
+
+        /* Seção Contato */
+        .contato-secao {
+            background: white;
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin: 60px 0;
+        }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contato-item {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: #f9f7f3;
+            transition: 0.3s;
+        }
+
+        .contato-item:hover {
+            background: #f0f5eb;
+            transform: translateY(-5px);
+        }
+
+        .contato-icone {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            background: var(--verde-claro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contato-icone svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .contato-item h3 {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f2215;
+            color: #cbd6c2;
+            padding: 50px 0 24px;
+            margin-top: 60px;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 36px;
+        }
+
+        .footer-logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--amarelo-palha);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 38px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #b9c7aa;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #2b412b;
+            padding-top: 24px;
+            color: #8c9c81;
+            font-size: 0.95rem;
+        }
+
+        .citacao-bloco {
+            text-align: center;
+            margin: 50px auto 20px;
+        }
+
+        .aspas-svg {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto;
+            opacity: 0.7;
+        }
+
+        .topo-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--laranja-terra);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(196, 122, 60, 0.4);
+            transition: 0.3s;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .topo-btn:hover {
+            background: #a85f2c;
+            transform: translateY(-4px);
+        }
+
+        .topo-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 14px;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .equilibrio-bloco {
+                padding: 40px 28px;
+                border-radius: 40px;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão voltar ao topo -->
+    <a href="#inicio" class="topo-btn" title="Voltar ao topo">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 4L4 12H9V20H15V12H20L12 4Z"/>
+        </svg>
+    </a>
+
+    <header>
+        <div class="container navbar">
+            <a href="#inicio" class="logo">
+                <svg class="logo-icone" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 2 9 6 9 10C9 12.5 10 15 12 17C14 15 15 12.5 15 10C15 6 12 2 12 2Z" fill="#e6cfa0"/>
+                    <path d="M12 17V22" stroke="#e6cfa0" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M9 20H15" stroke="#e6cfa0" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="8" cy="7" r="2" fill="#c47a3c"/>
+                    <circle cx="16" cy="6" r="2" fill="#c47a3c"/>
+                    <circle cx="12" cy="4" r="1.5" fill="#c47a3c"/>
+                </svg>
+                AgroForte
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#producao">Produção</a></li>
+                <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero / Início -->
+        <section id="inicio" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>
+                        <span class="destaque">Agro</span><br>Forte
+                    </h1>
+                    <p>
+                        Futuro sustentável com equilíbrio real entre produtividade agrícola e preservação ambiental.
+                    </p>
+                    <div class="botoes-hero">
+                        <a href="#producao" class="btn btn-primario">
+                            <svg class="btn-icone" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C7.14 19.87 7.64 20 8 20C19 20 22 3 22 3C21 5 14 5.25 9 6.25C4 7.25 2 11.5 2 13.5C2 15.5 3.75 17.25 3.75 17.25C7 8 17 8 17 8Z"/>
+                            </svg>
+                            Nossas práticas
+                        </a>
+                        <a href="#sustentabilidade" class="btn btn-secundario">
+                            <svg class="btn-icone" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11.78L19.24 4.45L21.58 7.44L17.55 19L2 13L4.29 10.58L8.64 12.14L12.03 6.29L16 11.78Z"/>
+                            </svg>
+                            Resultados
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-imagem">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                        <path d="M50 85C50 85 30 60 30 40C30 25 40 18 50 15C60 18 70 25 70 40C70 60 50 85 50 85Z" fill="#4c7a3e" stroke="#e6cfa0" stroke-width="1.5"/>
+                        <path d="M50 40L50 70" stroke="#e6cfa0" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M42 52L58 52" stroke="#e6cfa0" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="50" cy="32" r="6" fill="#c47a3c"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards / Pilares -->
+        <div class="container">
+            <h2 class="secao-titulo">Produzir com consciência</h2>
+            <p class="subtitulo">Tecnologia e natureza lado a lado para um agro que regenera o planeta.</p>
+            <div class="grid-cards">
+                <div class="card-item">
+                    <div class="icone-card">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M2 12H22" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M12 2C8 6 8 18 12 22C16 18 16 6 12 2Z" fill="#4c7a3e" opacity="0.3"/>
+                            <circle cx="12" cy="12" r="3" fill="#c47a3c"/>
+                        </svg>
+                    </div>
+                    <h3>Solo vivo</h3>
+                    <p>Manejo regenerativo que aumenta a matéria orgânica e captura carbono naturalmente.</p>
+                </div>
+                <div class="card-item">
+                    <div class="icone-card">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C12 2 4 10 4 16C4 20.4 7.6 22 12 22C16.4 22 20 20.4 20 16C20 10 12 2 12 2Z" fill="#4c7a3e" opacity="0.3" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M12 16V12" stroke="#c47a3c" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="9" r="1" fill="#c47a3c"/>
+                        </svg>
+                    </div>
+                    <h3>Água na medida</h3>
+                    <p>Irrigação inteligente e reuso hídrico para economizar cada gota com eficiência.</p>
+                </div>
+                <div class="card-item">
+                    <div class="icone-card">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="10" width="16" height="8" rx="2" stroke="#4c7a3e" stroke-width="2"/>
+                            <circle cx="8" cy="14" r="1.5" fill="#c47a3c"/>
+                            <circle cx="16" cy="14" r="1.5" fill="#c47a3c"/>
+                            <path d="M12 4V10" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M8 6L16 6" stroke="#4c7a3e" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="4" r="1.5" fill="#c47a3c"/>
+                        </svg>
+                    </div>
+                    <h3>Agricultura digital</h3>
+                    <p>Drones, sensores e dados em tempo real otimizam insumos e reduzem o impacto ambiental.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Produção -->
+        <section id="producao" class="container producao-secao">
+            <h2 class="secao-titulo" style="margin-top: 0;">Nossa Produção</h2>
+            <p class="subtitulo">Alta produtividade com responsabilidade ambiental em cada etapa do cultivo.</p>
+            <div class="producao-grid">
+                <div class="producao-item">
+                    <div class="producao-icone">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#4c7a3e" stroke-width="2" fill="#4c7a3e" opacity="0.3"/>
+                            <path d="M2 17L12 22L22 17" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M2 12L12 17L22 12" stroke="#4c7a3e" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Grãos e cereais</h3>
+                        <p>Produção em larga escala com técnicas de plantio direto e rotação de culturas.</p>
+                    </div>
+                </div>
+                <div class="producao-item">
+                    <div class="producao-icone">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M8 12C8 8 10 6 12 6C14 6 16 8 16 12" stroke="#c47a3c" stroke-width="2" fill="none"/>
+                            <path d="M8 12H16V18H8V12Z" fill="#4c7a3e" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Fruticultura</h3>
+                        <p>Pomares integrados com mata nativa e controle biológico de pragas.</p>
+                    </div>
+                </div>
+                <div class="producao-item">
+                    <div class="producao-icone">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="4" y="6" width="16" height="12" rx="2" stroke="#4c7a3e" stroke-width="2"/>
+                            <path d="M8 10H16" stroke="#c47a3c" stroke-width="2"/>
+                            <path d="M8 14H16" stroke="#c47a3c" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Pecuária sustentável</h3>
+                        <p>Integração lavoura-pecuária-floresta com bem-estar animal e baixa emissão.</p>
+                    </div>
+                </div>
+                <div class="producao-item">
+                    <div class="producao-icone">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L15 9H22L16 14L18 21L12 16L6 21L8 14L2 9H9L12 2Z" fill="#c47a3c"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Orgânicos certificados</h3>
+                        <p>Alimentos livres de agrotóxicos com certificação internacional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sustentabilidade -->
+        <section id="sustentabilidade" class="container sustentabilidade-secao">
+            <h2 class="secao-titulo" style="margin-top: 0;">Sustentabilidade</h2>
+            <p class="subtitulo">Nosso compromisso com o futuro do planeta e das próximas gerações.</p>
+            <div class="sustentabilidade-metricas">
+                <div class="metrica-item">
+                    <div class="metrica-numero">45%</div>
+                    <div class="metrica-label">Redução de agrotóxicos</div>
+                </div>
+                <div class="metrica-item">
+                    <div class="metrica-numero">30%</div>
+                    <div class="metrica-label">Áreas preservadas</div>
+                </div>
+                <div class="metrica-item">
+                    <div class="metrica-numero">100%</div>
+                    <div class="metrica-label">Energia renovável</div>
+                </div>
+                <div class="metrica-item">
+                    <div class="metrica-numero">0</div>
+                    <div class="metrica-label">Desmatamento</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equilíbrio -->
+        <div class="container equilibrio-bloco">
+            <div class="equilibrio-texto">
+                <h2>Equilíbrio entre produção e natureza</h2>
+                <p>Mostramos que é possível colher mais sem destruir. Nossas fazendas integram reservas legais, corredores ecológicos e alta tecnologia.</p>
+                <ul class="lista-equilibrio">
+                    <li>
+                        <svg class="check-icone" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" fill="#c47a3c"/>
+                            <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Redução de agrotóxicos em 45%
+                    </li>
+                    <li>
+                        <svg class="check-icone" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" fill="#c47a3c"/>
+                            <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        +30% de áreas de preservação permanente
+                    </li>
+                    <li>
+                        <svg class="check-icone" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" fill="#c47a3c"/>
+                            <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Certificação de agricultura de baixo carbono
+                    </li>
+                </ul>
+                <a href="#contato" class="btn btn-primario">
+                    <svg class="btn-icone" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4 6H2V20C2 21.1 2.9 22 4 22H18V20H4V6ZM20 2H8C6.9 2 6 2.9 6 4V16C6 17.1 6.9 18 8 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM19 11H17V8H15V11H13V13H15V16H17V13H19V11Z"/>
+                    </svg>
+                    Entre em contato
+                </a>
+            </div>
+            <div class="equilibrio-imagem">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                    <path d="M50 80V55" stroke="#e6cfa0" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M50 55C30 55 20 35 20 25C20 18 28 15 35 18C32 22 35 28 40 30C38 22 42 12 50 10C58 12 62 22 60 30C65 28 68 22 65 18C72 15 80 18 80 25C80 35 70 55 50 55Z" fill="#4c7a3e" stroke="#e6cfa0" stroke-width="1.5"/>
+                    <circle cx="50" cy="80" r="6" fill="#c47a3c"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Seção Contato -->
+        <section id="contato" class="container contato-secao">
+            <h2 class="secao-titulo" style="margin-top: 0;">Contato</h2>
+            <p class="subtitulo">Fale conosco e saiba mais sobre nossas práticas sustentáveis.</p>
+            <div class="contato-grid">
+                <div class="contato-item">
+                    <div class="contato-icone">
+                        <svg viewBox="0 0 24 24" fill="white">
+                            <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"/>
+                        </svg>
+                    </div>
+                    <h3>Telefone</h3>
+                    <p>(11) 3456-7890</p>
+                </div>
+                <div class="contato-item">
+                    <div class="contato-icone">
+                        <svg viewBox="0 0 24 24" fill="white">
+                            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <p>contato@agroforte.com.br</p>
+                </div>
+                <div class="contato-item">
+                    <div class="contato-icone">
+                        <svg viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"/>
+                        </svg>
+                    </div>
+                    <h3>Endereço</h3>
+                    <p>Rodovia SP-300, Km 150<br>Fazenda Sustentável</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citação -->
+        <div class="container citacao-bloco">
+            <svg class="aspas-svg" viewBox="0 0 24 24" fill="#c47a3c">
+                <path d="M10 7L6 11V17H12V11H9L12 7H10ZM18 7L14 11V17H20V11H17L20 7H18Z"/>
+            </svg>
+            <blockquote style="font-size: 1.5rem; font-style: italic; max-width: 700px; margin: 18px auto; font-family: 'Playfair Display', serif; color: #1a3320;">
+                "Agro forte é aquele que alimenta o mundo sem esquecer de nutrir a terra."
+            </blockquote>
+            <p style="font-weight: 600; color: #4a5c36;">— Compromisso AgroForte</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C12 2 9 6 9 10C9 12.5 10 15 12 17C14 15 15 12.5 15 10C15 6 12 2 12 2Z" fill="#e6cfa0"/>
+                        <path d="M12 17V22" stroke="#e6cfa0" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    AgroForte
+                </div>
+                <div class="footer-links">
+                    <a href="#inicio">Início</a>
+                    <a href="#producao">Produção</a>
+                    <a href="#sustentabilidade">Sustentabilidade</a>
+                    <a href="#contato">Contato</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 AgroForte — Equilíbrio que gera futuro. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
